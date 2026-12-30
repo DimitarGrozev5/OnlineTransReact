@@ -1,5 +1,5 @@
-import { systemsActions } from "../../systemsSlice";
-import { dxfPointTypes } from "./readDxfHelpers/dxfCreatePointMap";
+import { systemsActions } from '../../systemsSlice';
+import { dxfPointTypes } from './readDxfHelpers/dxfCreatePointMap';
 
 const transformInputDataThunk = () => (dispatch, getState) => {
   // const transformedData = getState().systems.transformedData;
@@ -14,7 +14,7 @@ const transformInputDataThunk = () => (dispatch, getState) => {
   if (!selectedSystems.input.variant) {
     dispatch(
       systemsActions.setTransformedData({
-        error: "Please select a variant for the input CS",
+        error: 'Please select a variant for the input CS',
       })
     );
     return;
@@ -22,7 +22,7 @@ const transformInputDataThunk = () => (dispatch, getState) => {
   if (!selectedSystems.output.variant) {
     dispatch(
       systemsActions.setTransformedData({
-        error: "Please select a variant for the output CS",
+        error: 'Please select a variant for the output CS',
       })
     );
     return;
@@ -98,8 +98,8 @@ const transformInputDataThunk = () => (dispatch, getState) => {
 
     // Reformat the data to be sendable to the server
     reformatedData = dxfPts.reduce((output, row) => {
-      const rowContents = { "#": row.id, X: row.x, Y: row.y };
-      if ("h" in row) {
+      const rowContents = { '#': row.id, X: row.x, Y: row.y };
+      if ('h' in row) {
         rowContents.H = row.h;
       }
 
@@ -111,7 +111,7 @@ const transformInputDataThunk = () => (dispatch, getState) => {
     if (
       rawInputData.length === 1 &&
       rawInputData[0].length === 1 &&
-      rawInputData[0][0] === ""
+      rawInputData[0][0] === ''
     ) {
       dispatch(systemsActions.setTransformedData(null));
       return;
@@ -119,7 +119,7 @@ const transformInputDataThunk = () => (dispatch, getState) => {
 
     // Reformat the data to be sendable to the server
     reformatedData = rawInputData.reduce((output, row) => {
-      const headers = ["#", "X", "Y", "H", "Code"];
+      const headers = ['#', 'X', 'Y', 'H', 'Code'];
 
       const rowContents = row.reduce((dataPoint, field, i) => {
         const key = headers.length ? headers.shift() : `var${i}`;
@@ -137,17 +137,17 @@ const transformInputDataThunk = () => (dispatch, getState) => {
 
   dispatch(
     systemsActions.setTransformedData({
-      error: "Loading...",
+      error: 'Loading...',
     })
   );
   // Fetch data
-  fetch("http://127.0.0.1/online-trans-api/transform.php", {
-  // fetch("online-trans-api/transform.php", {
-    method: "POST",
-    mode: "cors",
+  // fetch("http://127.0.0.1/online-trans-api/transform.php", {
+  fetch('online-trans-api/transform.php', {
+    method: 'POST',
+    mode: 'cors',
     body: JSON.stringify(postData),
     headers: {
-      "Content-Type": "application/json",
+      'Content-Type': 'application/json',
     },
   })
     .then((res) => {
@@ -187,38 +187,38 @@ const transformInputDataThunk = () => (dispatch, getState) => {
 
         const transformedData = dataArr.map((row) => {
           const fields = [];
-          if ("#" in row) {
-            fields.push(row["#"]);
+          if ('#' in row) {
+            fields.push(row['#']);
           }
-          if ("X" in row) {
-            let x = +row["X"];
+          if ('X' in row) {
+            let x = +row['X'];
             if (isNaN(x)) {
-              fields.push(row["X"]);
+              fields.push(row['X']);
             } else {
               fields.push(x.toFixed(3));
             }
           }
-          if ("Y" in row) {
-            let y = +row["Y"];
+          if ('Y' in row) {
+            let y = +row['Y'];
             if (isNaN(y)) {
-              fields.push(row["Y"]);
+              fields.push(row['Y']);
             } else {
               fields.push(y.toFixed(3));
             }
           }
-          if ("H" in row) {
-            let h = +row["H"];
+          if ('H' in row) {
+            let h = +row['H'];
             if (isNaN(h)) {
-              fields.push(row["H"]);
+              fields.push(row['H']);
             } else {
               fields.push(h.toFixed(3));
             }
           }
-          if ("Code" in row) {
-            fields.push(row["Code"]);
+          if ('Code' in row) {
+            fields.push(row['Code']);
           }
-          if ("var" in row) {
-            fields.push(...row["var"]);
+          if ('var' in row) {
+            fields.push(...row['var']);
           }
           return fields;
         });
